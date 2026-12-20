@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>旅遊信用卡港幣換算器</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #111827;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --best: #059669;
+      --best-bg: #ecfdf5;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang HK", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      padding-bottom: 40px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* 頂部列 */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .currency-select {
+      appearance: none;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 32px 9px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111827' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    /* 卡片區塊 */
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+    }
+
+    /* 卡組選擇 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .card-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .card-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .card-btn .name {
+      font-size: 13px;
+      font-weight: 700;
+      display: block;
+    }
+    .card-btn .fee {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: block;
+    }
+    .card-btn.active .fee {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* 輸入區 */
+    .input-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .input-row:focus-within {
+      border-color: var(--accent);
+    }
+    .cur-badge {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .amount-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text);
+      background: transparent;
+      padding: 0;
+    }
+    .clear-btn {
+      border: none;
+      background: #f3f4f6;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .quick-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .quick-btn {
+      flex: 1;
+      min-width: 60px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: #374151;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* 結果主顯示 */
+    .result-box {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px 16px;
+    }
+    .result-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #d1d5db;
+    }
+    .result-hkd {
+      font-size: 38px;
+      font-weight: 800;
+      margin: 6px 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .result-hkd span {
+      font-size: 18px;
+      font-weight: 600;
+      color: #9ca3af;
+      margin-right: 6px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 10px;
+      font-size: 12px;
+    }
+    .meta-item .k { color: #9ca3af; display: block; margin-bottom: 2px; }
+    .meta-item .v { font-weight: 600; color: #f9fafb; }
+
+    /* 四卡比價 */
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .compare-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .compare-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .compare-row.best {
+      background: var(--best-bg);
+      border-color: #a7f3d0;
+    }
+    .compare-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .compare-name { font-weight: 700; }
+    .compare-fee { font-size: 11px; color: var(--muted); }
+    .best-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--best);
+      background: #d1fae5;
+      padding: 2px 6px;
+      border-radius: 99px;
+    }
+    .compare-price { font-weight: 800; }
+
+    /* 折疊手動匯率 */
+    details summary {
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    .rate-editor {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rate-row {
+      display: grid;
+      grid-template-columns: 82px 1fr 74px;
+      gap: 8px;
+      align-items: center;
+      font-size: 13px;
+    }
+    .rate-row input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #fff;
+    }
+    .reset-btn {
+      margin-top: 4px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 頂部列：標題 + 右上角幣種 -->
+    <div class="header">
+      <div>
+        <div class="title">外幣信用卡換算</div>
+        <div class="subtitle" id="updatedInfo">讀取匯率中...</div>
+      </div>
+      <select id="currencySelect" class="currency-select" aria-label="選擇幣種">
+        <option value="USD">USD</option>
+        <option value="JPY">JPY</option>
+        <option value="KRW">KRW</option>
+        <option value="TWD">NTD</option>
+      </select>
+    </div>
+
+    <!-- 信用卡類別 -->
+    <div class="card">
+      <div class="input-label" style="margin-bottom: 10px;">
+        <span>選擇信用卡類別</span>
+        <span id="feeHint">手續費 1.95%</span>
+      </div>
+      <div class="card-grid" id="cardGrid">
+        <button class="card-btn active" data-card="visa">
+          <span class="name">Visa</span>
+          <span class="fee">1.95%</span>
+        </button>
+        <button class="card-btn" data-card="master">
+          <span class="name">Master</span>
+          <span class="fee">1.95%</span>
+        </button>
+        <button class="card-btn" data-card="ae">
+          <span class="name">AE</span>
+          <span class="fee">2%</span>
+        </button>
+        <button class="card-btn" data-card="unionpay">
+          <span class="name">UnionPay</span>
+          <span class="fee">0%</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 金額輸入 -->
+    <div class="card">
+      <div class="input-label">
+        <span>輸入外幣金額</span>
+        <span id="rateSummary">1 USD ≈ 7.78 HKD</span>
+      </div>
+      <div class="input-row">
+        <span class="cur-badge" id="curBadge">USD</span>
+        <input id="amountInput" class="amount-input" type="text" inputmode="decimal" placeholder="0" value="100" />
+        <button class="clear-btn" id="clearBtn">清除</button>
+      </div>
+      <div class="quick-row" id="quickRow"></div>
+    </div>
+
+    <!-- 換算結果 -->
+    <div class="result-box">
+      <div class="result-top">
+        <span id="resultTitle">Visa 預估應付總額</span>
+        <span id="rateSourceTag">自動更新</span>
+      </div>
+      <div class="result-hkd"><span>HK$</span><span id="resultTotal" style="color:#fff;font-size:38px;">0.00</span></div>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="k">未含手續費金額</span>
+          <span class="v" id="resultBase">HK$0.00</span>
+        </div>
+        <div class="meta-item">
+          <span class="k">手續費 (<span id="resultFeePct">1.95%</span>)</span>
+          <span class="v" id="resultFeeAmt">HK$0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 四卡同場比價 -->
+    <div class="card">
+      <div class="section-title">
+        <span>四卡同場比價</span>
+        <span style="font-size:11px;font-weight:500;color:var(--muted);">已含各自手續費</span>
+      </div>
+      <div class="compare-list" id="compareList"></div>
+    </div>
+
+    <!-- 手動微調各卡組當日匯率 -->
+    <div class="card">
+      <details>
+        <summary>
+          <span>手動輸入／覆蓋各卡組當日匯率與手續費</span>
+          <span style="font-size:12px;color:var(--accent);">展開 ▾</span>
+        </summary>
+        <div class="rate-editor">
+          <div style="font-size:11px;color:var(--muted);">
+            提示：留空會自動使用當日基準匯率（rates.json）。你也可以直接輸入 Visa / Master / AE / 銀聯官網查到的精準匯率，會自動儲存在手機內。
+          </div>
+          <div class="rate-row" style="font-size:11px;color:var(--muted);font-weight:700;">
+            <span>卡組</span>
+            <span id="editorRateLabel">1 USD = ? HKD</span>
+            <span>手續費%</span>
+          </div>
+          <div id="rateEditorRows" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <button class="reset-btn" id="resetCustomBtn">重設此幣種為自動匯率與預設手續費</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="footer-note">
+      基準匯率每日透過 GitHub Actions 自動更新（非現金牌價）。<br />
+      實際入帳金額仍以發卡銀行截數日匯率及條款為準。
+    </div>
+  </div>
+
+  <script>
+    const CARD_META = [
+      { id: "visa", name: "Visa", defaultFee: 1.95 },
+      { id: "master", name: "Master", defaultFee: 1.95 },
+      { id: "ae", name: "AE", defaultFee: 2.0 },
+      { id: "unionpay", name: "UnionPay", defaultFee: 0.0 }
+    ];
+
+    const QUICK_AMOUNTS = {
+      USD: [10, 50, 100, 500],
+      JPY: [1000, 3000, 5000, 10000],
+      KRW: [10000, 30000, 50000, 100000],
+      TWD: [100, 500, 1000, 3000]
+    };
+
+    const CUR_LABEL = { USD: "USD", JPY: "JPY", KRW: "KRW", TWD: "NTD" };
+
+    // 預設狀態
+    let state = {
+      currency: localStorage.getItem("fx_cur") || "JPY",
+      card: localStorage.getItem("fx_card") || "visa",
+      baseRates: { USD: 7.78, KRW: 0.0055, JPY: 0.051, TWD: 0.24 },
+      updatedAt: "預設值",
+      customRates: JSON.parse(localStorage.getItem("fx_custom_rates") || "{}"),
+      customFees: JSON.parse(localStorage.getItem("fx_custom_fees") || "{}")
+    };
+
+    const el = {
+      currencySelect: document.getElementById("currencySelect"),
+      curBadge: document.getElementById("curBadge"),
+      amountInput: document.getElementById("amountInput"),
+      clearBtn: document.getElementById("clearBtn"),
+      quickRow: document.getElementById("quickRow"),
+      cardGrid: document.getElementById("cardGrid"),
+      feeHint: document.getElementById("feeHint"),
+      rateSummary: document.getElementById("rateSummary"),
+      updatedInfo: document.getElementById("updatedInfo"),
+      resultTitle: document.getElementById("resultTitle"),
+      rateSourceTag: document.getElementById("rateSourceTag"),
+      resultTotal: document.getElementById("resultTotal"),
+      resultBase: document.getElementById("resultBase"),
+      resultFeePct: document.getElementById("resultFeePct"),
+      resultFeeAmt: document.getElementById("resultFeeAmt"),
+      compareList: document.getElementById("compareList"),
+      editorRateLabel: document.getElementById("editorRateLabel"),
+      rateEditorRows: document.getElementById("rateEditorRows"),
+      resetCustomBtn: document.getElementById("resetCustomBtn")
+    };
+
+    function getFee(cardId) {
+      if (state.customFees[cardId] !== undefined && state.customFees[cardId] !== "") {
+        return Number(state.customFees[cardId]);
+      }
+      return CARD_META.find(c => c.id === cardId).defaultFee;
+    }
+
+    function getRate(cur, cardId) {
+      const override = state.customRates[cur]?.[cardId];
+      if (override !== undefined && override !== "" && Number(override) > 0) {
+        return { value: Number(override), isManual: true };
+      }
+      return { value: Number(state.baseRates[cur] || 0), isManual: false };
+    }
+
+    function renderQuickButtons() {
+      const list = QUICK_AMOUNTS[state.currency] || [100, 500, 1000];
+      el.quickRow.innerHTML = list.map(n =>
+        `<button class="quick-btn" data-val="${n}">${n.toLocaleString()}</button>`
+      ).join("");
+      el.quickRow.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          el.amountInput.value = btn.dataset.val;
+          calculate();
+        });
+      });
+    }
+
+    function renderRateEditor() {
+      const cur = state.currency;
+      el.editorRateLabel.textContent = `1 ${CUR_LABEL[cur]} = ? HKD`;
+      el.rateEditorRows.innerHTML = CARD_META.map(c => {
+        const override = state.customRates[cur]?.[c.id] ?? "";
+        const feeVal = state.customFees[c.id] ?? c.defaultFee;
+        const placeholder = state.baseRates[cur];
+        return `
+          <div class="rate-row">
+            <strong>${c.name}</strong>
+            <input type="number" step="any" data-type="rate" data-card="${c.id}" value="${override}" placeholder="自動 (${placeholder})" />
+            <input type="number" step="0.01" data-type="fee" data-card="${c.id}" value="${feeVal}" />
+          </div>
+        `;
+      }).join("");
+
+      el.rateEditorRows.querySelectorAll("input").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const cardId = inp.dataset.card;
+          if (inp.dataset.type === "rate") {
+            if (!state.customRates[cur]) state.customRates[cur] = {};
+            state.customRates[cur][cardId] = inp.value.trim();
+            localStorage.setItem("fx_custom_rates", JSON.stringify(state.customRates));
+          } else {
+            state.customFees[cardId] = inp.value.trim();
+            localStorage.setItem("fx_custom_fees", JSON.stringify(state.customFees));
+            updateCardButtonsUI();
+          }
+          calculate();
+        });
+      });
+    }
+
+    function updateCardButtonsUI() {
+      el.cardGrid.querySelectorAll(".card-btn").forEach(btn => {
+        const id = btn.dataset.card;
+        btn.classList.toggle("active", id === state.card);
+        btn.querySelector(".fee").textContent = `${getFee(id)}%`;
+      });
+    }
+
+    function fmtHKD(n) {
+      return n.toLocaleString("en-HK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function calculate() {
+      const cur = state.currency;
+      const cardId = state.card;
+      const cardInfo = CARD_META.find(c => c.id === cardId);
+      const raw = parseFloat((el.amountInput.value || "").replace(/,/g, ""));
+      const amount = isNaN(raw) || raw < 0 ? 0 : raw;
+
+      const { value: rate, isManual } = getRate(cur, cardId);
+      const feePct = getFee(cardId);
+      const baseHKD = amount * rate;
+      const feeAmt = baseHKD * (feePct / 100);
+      const totalHKD = baseHKD + feeAmt;
+
+      el.curBadge.textContent = CUR_LABEL[cur];
+      el.feeHint.textContent = `手續費 ${feePct}%`;
+      el.rateSummary.textContent = `1 ${CUR_LABEL[cur]} ≈ ${rate} HKD`;
+      el.resultTitle.textContent = `${cardInfo.name} 預估應付總額`;
+      el.rateSourceTag.textContent = isManual ? "手動匯率" : "自動基準匯率";
+      el.resultTotal.textContent = fmtHKD(totalHKD);
+      el.resultBase.textContent = `HK$${fmtHKD(baseHKD)}`;
+      el.resultFeePct.textContent = `${feePct}%`;
+      el.resultFeeAmt.textContent = `HK$${fmtHKD(feeAmt)}`;
+
+      // 四卡比價
+      const comparisons = CARD_META.map(c => {
+        const r = getRate(cur, c.id).value;
+        const f = getFee(c.id);
+        const tot = amount * r * (1 + f / 100);
+        return { ...c, fee: f, total: tot };
+      });
+      const minTotal = Math.min(...comparisons.map(x => x.total));
+
+      el.compareList.innerHTML = comparisons.map(item => {
+        const isBest = amount > 0 && Math.abs(item.total - minTotal) < 0.005;
+        return `
+          <div class="compare-row ${isBest ? "best" : ""}">
+            <div class="compare-left">
+              <span class="compare-name">${item.name}</span>
+              <span class="compare-fee">${item.fee}%</span>
+              ${isBest ? `<span class="best-tag">最抵</span>` : ""}
+            </div>
+            <div class="compare-price">HK$${fmtHKD(item.total)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadRates() {
+      try {
+        const res = await fetch(`./rates.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("fetch failed");
+        const data = await res.json();
+        if (data.rates) {
+          state.baseRates = { ...state.baseRates, ...data.rates };
+          state.updatedAt = data.updated_at || "已更新";
+          localStorage.setItem("fx_cached_base", JSON.stringify({ rates: state.baseRates, updatedAt: state.updatedAt }));
+          el.updatedInfo.textContent = `匯率更新：${state.updatedAt}`;
+        }
+      } catch (e) {
+        const cached = JSON.parse(localStorage.getItem("fx_cached_base") || "null");
+        if (cached) {
+          state.baseRates = cached.rates;
+          state.updatedAt = cached.updatedAt;
+          el.updatedInfo.textContent = `離線快取：${state.updatedAt}`;
+        } else {
+          el.updatedInfo.textContent = `使用預設匯率（離線）`;
+        }
+      }
+      renderRateEditor();
+      calculate();
+    }
+
+    // 綁定事件
+    el.currencySelect.value = state.currency;
+    el.currencySelect.addEventListener("change", () => {
+      state.currency = el.currencySelect.value;
+      localStorage.setItem("fx_cur", state.currency);
+      renderQuickButtons();
+      renderRateEditor();
+      calculate();
+    });
+
+    el.cardGrid.querySelectorAll(".card-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.card = btn.dataset.card;
+        localStorage.setItem("fx_card", state.card);
+        updateCardButtonsUI();
+        calculate();
+      });
+    });
+
+    el.amountInput.addEventListener("input", calculate);
+    el.clearBtn.addEventListener("click", () => {
+      el.amountInput.value = "";
+      el.amountInput.focus();
+      calculate();
+    });
+
+    el.resetCustomBtn.addEventListener("click", () => {
+      delete state.customRates[state.currency];
+      state.customFees = {};
+      localStorage.setItem("fx_custom_rates", JSON.stringify(state.customRates));
+      localStorage.setItem("fx_custom_fees", JSON.stringify(state.customFees));
+      updateCardButtonsUI();
+      renderRateEditor();
+      calculate();
+    });
+
+    // 初始化
+    updateCardButtonsUI();
+    renderQuickButtons();
+    loadRates();
+  </script>
+</body>
+</html>
