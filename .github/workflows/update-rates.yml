@@ -21,7 +21,7 @@ jobs:
           python3 - <<'EOF'
           import json
           import urllib.request
-          from datetime import datetime, timezone
+          from datetime import datetime, timezone, timedelta
 
           # 使用免費、免 API Key 的公開外匯來源 (1 外幣 = ? HKD)
           url = "https://open.er-api.com/v6/latest/HKD"
@@ -33,9 +33,10 @@ jobs:
               raise RuntimeError("API did not return success")
 
           r = data["rates"]
+          hkt = timezone(timedelta(hours=8))
           # API 回傳的是 1 HKD = X 外幣，換算成 1 外幣 = (1 / X) HKD
           output = {
-              "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+              "updated_at": datetime.now(hkt).strftime("%Y-%m-%d %H:%M HKT"),
               "source": "open.er-api.com (Market Mid-Rate)",
               "base": "HKD",
               "rates": {
@@ -55,12 +56,4 @@ jobs:
 
       - name: Commit and push if changed
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rates.json
-          if git diff --cached --quiet; then
-            echo "No rate changes to commit."
-          else
-            git commit -m "chore: auto update daily rates"
-            git push
-          fi
+          git config user.name
