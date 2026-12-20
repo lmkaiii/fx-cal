@@ -38,7 +38,6 @@
 
     .hidden { display: none !important; }
 
-    /* 頂部列 */
     .header {
       display: flex;
       justify-content: space-between;
@@ -91,7 +90,6 @@
       box-shadow: 0 1px 2px rgba(0,0,0,0.04);
     }
 
-    /* 通用卡片 */
     .card {
       background: var(--card);
       border-radius: 20px;
@@ -110,7 +108,7 @@
       align-items: center;
     }
 
-    /* 三格信用卡類別 + Logo */
+    /* 三格信用卡類別 + 外部 Logo（依四張圖留白與比例補償） */
     .card-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -128,7 +126,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
     }
     .card-btn.active {
       border-color: var(--accent);
@@ -136,11 +134,28 @@
       box-shadow: 0 0 0 1px var(--accent) inset;
     }
     .logo-wrap {
-      height: 22px;
+      height: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 6px;
+    }
+    .logo-wrap img {
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .logo-visa { height: 14px; max-width: 44px; }
+    .logo-mc { height: 24px; max-width: 38px; }
+    .logo-amex { height: 22px; max-width: 76px; }
+    .logo-upi { height: 26px; max-width: 52px; }
+    .logo-fallback {
+      font-size: 10px;
+      font-weight: 800;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 2px 5px;
+      border-radius: 5px;
     }
     .card-btn .name {
       font-size: 12px;
@@ -148,17 +163,13 @@
       color: var(--text);
       line-height: 1.1;
     }
-    .card-btn.active .name {
-      color: var(--accent);
-    }
+    .card-btn.active .name { color: var(--accent); }
     .card-btn .fee {
       font-size: 11px;
       font-weight: 600;
       color: var(--muted);
     }
-    .card-btn.active .fee {
-      color: var(--accent);
-    }
+    .card-btn.active .fee { color: var(--accent); }
 
     /* 黑色結果主卡 */
     .result-box {
@@ -212,7 +223,7 @@
       color: #94a3b8;
     }
 
-    /* 下方左右雙欄：左側設定入口 + 右側 iOS 小型 Widget 正方形輸入框 */
+    /* 下方雙欄：左下方案 B 換算小抄 + 右下 iOS 小型 Widget 正方形輸入框 */
     .bottom-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -231,37 +242,44 @@
       justify-content: space-between;
     }
 
-    /* 左下設定入口卡片 */
-    .settings-widget {
+    .cheat-widget {
       cursor: pointer;
       transition: transform 0.12s ease, background 0.12s ease;
     }
-    .settings-widget:active {
+    .cheat-widget:active {
       transform: scale(0.98);
       background: #f8fafc;
     }
-    .settings-title {
+    .cheat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .cheat-main {
+      margin: 6px 0;
+    }
+    .cheat-line {
       font-size: 14px;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 6px;
       color: var(--text);
+      line-height: 1.35;
     }
-    .settings-desc {
+    .cheat-sub {
       font-size: 12px;
+      font-weight: 700;
       color: var(--accent);
-      font-weight: 600;
-      margin-top: 6px;
-      line-height: 1.4;
+      margin-top: 4px;
+      line-height: 1.3;
     }
-    .settings-note {
+    .cheat-foot {
       font-size: 10.5px;
       color: var(--muted);
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
-    /* 右下 iOS 小型 Widget 金額輸入框 */
     .input-widget-top {
       display: flex;
       justify-content: space-between;
@@ -291,9 +309,7 @@
       padding-bottom: 4px;
       margin: 4px 0;
     }
-    .widget-input-wrap:focus-within {
-      border-color: var(--accent);
-    }
+    .widget-input-wrap:focus-within { border-color: var(--accent); }
     .cur-mini {
       font-size: 12px;
       font-weight: 800;
@@ -332,28 +348,16 @@
       color: var(--accent);
     }
 
-    /* 第二頁：設定頁樣式 */
-    .rate-editor {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .rate-row-head {
-      display: grid;
-      grid-template-columns: 96px 1fr 78px;
-      gap: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      padding: 0 2px;
-    }
-    .rate-row {
+    /* 第二頁：設定頁 */
+    .rate-editor { display: flex; flex-direction: column; gap: 12px; }
+    .rate-row-head, .rate-row {
       display: grid;
       grid-template-columns: 96px 1fr 78px;
       gap: 8px;
       align-items: center;
-      font-size: 13px;
     }
+    .rate-row-head { font-size: 11px; font-weight: 700; color: var(--muted); padding: 0 2px; }
+    .rate-row { font-size: 13px; }
     .rate-row input {
       width: 100%;
       border: 1.5px solid var(--border);
@@ -364,32 +368,27 @@
       background: #fff;
       color: var(--text);
     }
-    .rate-row input:focus {
-      outline: none;
-      border-color: var(--accent);
+    .rate-row input:focus { outline: none; border-color: var(--accent); }
+    .reset-btn, .primary-btn {
+      width: 100%;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
     .reset-btn {
-      width: 100%;
       margin-top: 6px;
       border: 1.5px solid var(--border);
       background: #f9fafb;
       color: #374151;
       font-size: 13px;
-      font-weight: 700;
       padding: 11px;
-      border-radius: 12px;
-      cursor: pointer;
     }
     .primary-btn {
-      width: 100%;
       border: none;
       background: var(--primary);
       color: #fff;
       font-size: 14px;
-      font-weight: 700;
       padding: 12px;
-      border-radius: 12px;
-      cursor: pointer;
     }
     .hint-box {
       font-size: 12px;
@@ -404,9 +403,8 @@
 </head>
 <body>
   <div class="container">
-    <!-- ========== 主頁：換算器 ========== -->
+    <!-- 主頁 -->
     <div id="homePage" style="display:flex;flex-direction:column;gap:14px;">
-      <!-- 頂部列 -->
       <div class="header">
         <div>
           <div class="title">外幣信用卡換算</div>
@@ -422,7 +420,6 @@
         </div>
       </div>
 
-      <!-- 信用卡類別（三格＋Logo） -->
       <div class="card">
         <div class="section-label">
           <span>選擇信用卡類別</span>
@@ -431,15 +428,8 @@
         <div class="card-grid" id="cardGrid">
           <button class="card-btn active" data-card="vm">
             <div class="logo-wrap">
-              <!-- Visa 簡約 SVG -->
-              <svg width="34" height="12" viewBox="0 0 60 20" aria-hidden="true">
-                <text x="0" y="16" font-family="Arial Black, Arial, sans-serif" font-style="italic" font-size="18" font-weight="900" fill="#1A1F71">VISA</text>
-              </svg>
-              <!-- Mastercard 雙圓 SVG -->
-              <svg width="24" height="15" viewBox="0 0 32 20" aria-hidden="true">
-                <circle cx="12" cy="10" r="8" fill="#EB001B"></circle>
-                <circle cx="20" cy="10" r="8" fill="#F79E1B" fill-opacity="0.9"></circle>
-              </svg>
+              <img class="logo-visa" src="./assets/visa.png" alt="Visa" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fallback',textContent:'VISA'}))" />
+              <img class="logo-mc" src="./assets/mastercard.png" alt="Mastercard" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fallback',textContent:'MC'}))" />
             </div>
             <span class="name">Visa / Master</span>
             <span class="fee">1.95%</span>
@@ -447,11 +437,7 @@
 
           <button class="card-btn" data-card="ae">
             <div class="logo-wrap">
-              <!-- AE 藍底方塊 SVG -->
-              <svg width="30" height="20" viewBox="0 0 36 24" aria-hidden="true">
-                <rect width="36" height="24" rx="4" fill="#006FCF"></rect>
-                <text x="18" y="16" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="#FFFFFF">AMEX</text>
-              </svg>
+              <img class="logo-amex" src="./assets/amex.png" alt="American Express" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fallback',textContent:'AMEX'}))" />
             </div>
             <span class="name">AE</span>
             <span class="fee">2%</span>
@@ -459,13 +445,7 @@
 
           <button class="card-btn" data-card="unionpay">
             <div class="logo-wrap">
-              <!-- UnionPay 三色斜紋 SVG -->
-              <svg width="36" height="20" viewBox="0 0 42 24" aria-hidden="true">
-                <path d="M8 2 H19 L14 22 H3 Z" fill="#E21836"></path>
-                <path d="M18 2 H29 L24 22 H13 Z" fill="#00447C"></path>
-                <path d="M28 2 H39 L34 22 H23 Z" fill="#007B84"></path>
-                <text x="21" y="15" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" font-weight="900" fill="#FFFFFF">UPI</text>
-              </svg>
+              <img class="logo-upi" src="./assets/unionpay.png" alt="UnionPay" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fallback',textContent:'UPI'}))" />
             </div>
             <span class="name">UnionPay</span>
             <span class="fee">0%</span>
@@ -473,7 +453,6 @@
         </div>
       </div>
 
-      <!-- 黑色結果顯示卡 -->
       <div class="result-box">
         <div class="result-top">
           <span id="resultTitle">Visa / Master 預估應付總額</span>
@@ -496,18 +475,21 @@
         <div class="rate-foot" id="rateSummary">1 JPY ≈ 0.051 HKD</div>
       </div>
 
-      <!-- 下方雙欄：左下設定入口 + 右下 iOS 小型 Widget 正方形輸入框 -->
       <div class="bottom-grid">
-        <div class="mini-widget settings-widget" id="openSettingsBtn" role="button" tabindex="0">
-          <div>
-            <div class="settings-title">⚙️ 匯率與手續費</div>
-            <div class="settings-desc">手動輸入／覆蓋各卡組當日匯率 →</div>
+        <!-- 左下：方案 B 換算小抄（點一下可進設定頁） -->
+        <div class="mini-widget cheat-widget" id="openSettingsBtn" role="button" tabindex="0">
+          <div class="cheat-head">
+            <span>換算小抄</span>
+            <span>設定 →</span>
           </div>
-          <div class="settings-note">
-            基準匯率每日透過 GitHub Actions 自動更新（非現金牌價），實際以發卡銀行截數為準。
+          <div class="cheat-main">
+            <div class="cheat-line" id="cheatReverse">HK$100 ≈ --</div>
+            <div class="cheat-sub" id="cheatUnit">-- ≈ HK$--</div>
           </div>
+          <div class="cheat-foot" id="cheatMeta">已含手續費估算</div>
         </div>
 
+        <!-- 右下：iOS 小型 Widget 正方形輸入框 -->
         <div class="mini-widget">
           <div class="input-widget-top">
             <span class="widget-label" id="widgetLabel">外幣金額 (JPY)</span>
@@ -522,7 +504,7 @@
       </div>
     </div>
 
-    <!-- ========== 第二頁：匯率與手續費設定 ========== -->
+    <!-- 第二頁：匯率與手續費設定 -->
     <div id="settingsPage" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
       <div class="header">
         <div>
@@ -533,9 +515,7 @@
       </div>
 
       <div class="card">
-        <div class="section-label">
-          <span>切換要設定的幣種</span>
-        </div>
+        <div class="section-label"><span>切換要設定的幣種</span></div>
         <select id="settingsCurrencySelect" class="currency-select" style="width:100%;">
           <option value="USD">USD（美元）</option>
           <option value="JPY">JPY（日圓）</option>
@@ -546,7 +526,7 @@
 
       <div class="card rate-editor">
         <div class="hint-box">
-          匯率留空會自動套用 <code>rates.json</code> 的當日基準匯率。填入 Visa / Master / AE / 銀聯官網查到的數字後，會自動儲存在此手機瀏覽器內。
+          匯率留空會自動套用 <code>rates.json</code> 的當日基準匯率。填入各卡組官網查到的數字後，會自動儲存在此手機瀏覽器內。
         </div>
         <div class="rate-row-head">
           <span>卡組</span>
@@ -574,9 +554,10 @@
       TWD: [100, 500, 1000, 3000]
     };
 
+    const CHEAT_UNIT = { USD: 10, JPY: 1000, KRW: 10000, TWD: 100 };
     const CUR_LABEL = { USD: "USD", JPY: "JPY", KRW: "KRW", TWD: "NTD" };
+    const CUR_SYMBOL = { USD: "$", JPY: "¥", KRW: "₩", TWD: "NT$" };
 
-    // 相容舊版紀錄：若先前存的是 visa / master，自動轉為 vm
     const savedCard = localStorage.getItem("fx_card");
     const initialCard = (savedCard === "visa" || savedCard === "master" || !savedCard) ? "vm" : savedCard;
 
@@ -613,6 +594,9 @@
       resultBase: document.getElementById("resultBase"),
       resultFeePct: document.getElementById("resultFeePct"),
       resultFeeAmt: document.getElementById("resultFeeAmt"),
+      cheatReverse: document.getElementById("cheatReverse"),
+      cheatUnit: document.getElementById("cheatUnit"),
+      cheatMeta: document.getElementById("cheatMeta"),
       editorRateLabel: document.getElementById("editorRateLabel"),
       rateEditorRows: document.getElementById("rateEditorRows"),
       resetCustomBtn: document.getElementById("resetCustomBtn")
@@ -714,6 +698,8 @@
 
       const { value: rate, isManual } = getRate(cur, cardId);
       const feePct = getFee(cardId);
+      const effectiveRate = rate * (1 + feePct / 100);
+
       const baseHKD = amount * rate;
       const feeAmt = baseHKD * (feePct / 100);
       const totalHKD = baseHKD + feeAmt;
@@ -728,6 +714,18 @@
       el.resultBase.textContent = `HK$${fmtHKD(baseHKD)}`;
       el.resultFeePct.textContent = `${feePct}%`;
       el.resultFeeAmt.textContent = `HK$${fmtHKD(feeAmt)}`;
+
+      if (effectiveRate > 0) {
+        const revForeign = 100 / effectiveRate;
+        const unitAmt = CHEAT_UNIT[cur] || 100;
+        const unitHKD = unitAmt * effectiveRate;
+        el.cheatReverse.textContent = `HK$100 ≈ ${CUR_SYMBOL[cur]}${revForeign.toLocaleString("en-US", { maximumFractionDigits: revForeign >= 100 ? 0 : 1 })}`;
+        el.cheatUnit.textContent = `${unitAmt.toLocaleString()} ${CUR_LABEL[cur]} 約 HK$${unitHKD.toFixed(1)}`;
+      } else {
+        el.cheatReverse.textContent = "HK$100 ≈ --";
+        el.cheatUnit.textContent = "-- ≈ HK$--";
+      }
+      el.cheatMeta.textContent = `${cardInfo.name}（${isManual ? "手動" : "自動"}）· 點此調匯率`;
     }
 
     async function loadRates() {
@@ -765,7 +763,6 @@
       calculate();
     }
 
-    // 綁定事件
     el.currencySelect.value = state.currency;
     el.currencySelect.addEventListener("change", () => setCurrency(el.currencySelect.value));
     el.settingsCurrencySelect.addEventListener("change", () => setCurrency(el.settingsCurrencySelect.value));
@@ -800,7 +797,6 @@
       calculate();
     });
 
-    // 初始化
     updateCardButtonsUI();
     renderQuickButtons();
     loadRates();
