@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>外幣信用卡港幣換算</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M16 24h26l-6-6m6 6-6 6' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M48 40H22l6-6m-6 6 6 6' fill='none' stroke='%2360a5fa' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f172a'/%3E%3Cpath d='M45 68h74l-17-17m17 17-17 17' fill='none' stroke='%23ffffff' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M135 112H61l17-17m-17 17 17 17' fill='none' stroke='%2360a5fa' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #f4f6f9;
@@ -416,6 +418,7 @@
             <option value="JPY">JPY</option>
             <option value="KRW">KRW</option>
             <option value="TWD">NTD</option>
+            <option value="THB">THB</option>
           </select>
         </div>
       </div>
@@ -521,6 +524,7 @@
           <option value="JPY">JPY（日圓）</option>
           <option value="KRW">KRW（韓元）</option>
           <option value="TWD">NTD / TWD（新台幣）</option>
+          <option value="THB">THB（泰銖）</option>
         </select>
       </div>
 
@@ -551,12 +555,13 @@
       USD: [10, 50, 100, 500],
       JPY: [1000, 3000, 5000, 10000],
       KRW: [10000, 30000, 50000, 100000],
-      TWD: [100, 500, 1000, 3000]
+      TWD: [100, 500, 1000, 3000],
+      THB: [100, 500, 1000, 5000]
     };
 
-    const CHEAT_UNIT = { USD: 10, JPY: 1000, KRW: 10000, TWD: 100 };
-    const CUR_LABEL = { USD: "USD", JPY: "JPY", KRW: "KRW", TWD: "NTD" };
-    const CUR_SYMBOL = { USD: "$", JPY: "¥", KRW: "₩", TWD: "NT$" };
+    const CHEAT_UNIT = { USD: 10, JPY: 1000, KRW: 10000, TWD: 100, THB: 100 };
+    const CUR_LABEL = { USD: "USD", JPY: "JPY", KRW: "KRW", TWD: "NTD", THB: "THB" };
+    const CUR_SYMBOL = { USD: "$", JPY: "¥", KRW: "₩", TWD: "NT$", THB: "฿" };
 
     const savedCard = localStorage.getItem("fx_card");
     const initialCard = (savedCard === "visa" || savedCard === "master" || !savedCard) ? "vm" : savedCard;
@@ -564,7 +569,7 @@
     let state = {
       currency: localStorage.getItem("fx_cur") || "JPY",
       card: initialCard,
-      baseRates: { USD: 7.78, KRW: 0.0055, JPY: 0.051, TWD: 0.24 },
+      baseRates: { USD: 7.78, KRW: 0.0055, JPY: 0.051, TWD: 0.24, THB: 0.215 },
       updatedAt: "預設值",
       customRates: JSON.parse(localStorage.getItem("fx_custom_rates") || "{}"),
       customFees: JSON.parse(localStorage.getItem("fx_custom_fees") || "{}")
