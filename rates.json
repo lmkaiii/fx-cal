@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-21 00:10 HKT",
+  "updated_at": "2026-12-21 13:57 HKT",
   "source": "open.er-api.com (Market Mid-Rate)",
   "base": "HKD",
   "rates": {
-    "USD": 7.835026,
-    "KRW": 0.005824,
-    "JPY": 0.048475,
-    "TWD": 0.23665,
-    "THB": 0.228966
+    "USD": 7.835271,
+    "KRW": 0.005834,
+    "JPY": 0.048466,
+    "TWD": 0.23675,
+    "THB": 0.228832
   }
 }
